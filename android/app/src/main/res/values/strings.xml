@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">EtudIrA</string>
+    <string name="title_activity_main">EtudIrA</string>
+    <string name="package_name">ca.cstj.etudia</string>
+    <string name="custom_url_scheme">ca.cstj.etudia</string>
+</resources>

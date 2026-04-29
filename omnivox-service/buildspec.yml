@@ -1,0 +1,17 @@
+version: 0.2
+phases:
+  pre_build:
+    commands:
+      - echo Logging in to Amazon ECR...
+      - aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 831926620647.dkr.ecr.us-east-1.amazonaws.com
+  build:
+    commands:
+      - echo Building Docker image...
+      - cd omnivox-service
+      - docker build -t omnivox-service .
+      - docker tag omnivox-service:latest 831926620647.dkr.ecr.us-east-1.amazonaws.com/omnivox-service:latest
+  post_build:
+    commands:
+      - echo Pushing to ECR...
+      - docker push 831926620647.dkr.ecr.us-east-1.amazonaws.com/omnivox-service:latest
+      - echo Build completed

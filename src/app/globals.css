@@ -1,0 +1,531 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", sans-serif;
+  --font-headline: "Plus Jakarta Sans", sans-serif;
+
+  --color-primary: #003f98;
+  --color-primary-container: #1a56be;
+  --color-primary-fixed: #d9e2ff;
+  --color-primary-fixed-dim: #b1c5ff;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #c5d4ff;
+  --color-on-primary-fixed: #001946;
+  --color-on-primary-fixed-variant: #00419d;
+  --color-inverse-primary: #b1c5ff;
+
+  --color-secondary: #4e5d86;
+  --color-secondary-container: #becefd;
+  --color-secondary-fixed: #d9e2ff;
+  --color-secondary-fixed-dim: #b5c6f5;
+  --color-on-secondary: #ffffff;
+  --color-on-secondary-container: #475780;
+  --color-on-secondary-fixed: #061a3f;
+  --color-on-secondary-fixed-variant: #36466d;
+
+  --color-tertiary: #762e00;
+  --color-tertiary-container: #9c3f00;
+  --color-tertiary-fixed: #ffdbcc;
+  --color-tertiary-fixed-dim: #ffb693;
+  --color-on-tertiary: #ffffff;
+  --color-on-tertiary-container: #ffc9b0;
+  --color-on-tertiary-fixed: #351000;
+  --color-on-tertiary-fixed-variant: #7a3000;
+
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+  --color-on-error: #ffffff;
+  --color-on-error-container: #93000a;
+
+  --color-surface: #f8f9fa;
+  --color-surface-dim: #d9dadb;
+  --color-surface-bright: #f8f9fa;
+  --color-surface-variant: #e1e3e4;
+  --color-surface-container: #edeeef;
+  --color-surface-container-low: #f3f4f5;
+  --color-surface-container-high: #e7e8e9;
+  --color-surface-container-highest: #e1e3e4;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-tint: #1f59c1;
+
+  --color-on-surface: #191c1d;
+  --color-on-surface-variant: #434653;
+  --color-on-background: #191c1d;
+  --color-background: #f8f9fa;
+
+  --color-outline: #737784;
+  --color-outline-variant: #c3c6d5;
+
+  --color-inverse-surface: #2e3132;
+  --color-inverse-on-surface: #f0f1f2;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+  }
+  h1, h2, h3 {
+    font-family: var(--font-headline);
+  }
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  vertical-align: middle;
+}
+
+.toggle-checkbox {
+  appearance: none;
+  width: 2.5rem;
+  height: 1.25rem;
+  background-color: var(--color-surface-container-high);
+  border-radius: 9999px;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.toggle-checkbox::before {
+  content: '';
+  position: absolute;
+  width: 1rem;
+  height: 1rem;
+  background: white;
+  border-radius: 9999px;
+  top: 0.125rem;
+  left: 0.125rem;
+  transition: all 0.3s;
+}
+.toggle-checkbox:checked {
+  background-color: var(--color-primary);
+}
+.toggle-checkbox:checked::before {
+  left: 1.25rem;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: 80px repeat(7, 1fr);
+}
+.calendar-grid-1 {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+}
+.calendar-grid-5 {
+  display: grid;
+  grid-template-columns: 80px repeat(5, 1fr);
+}
+
+/* ═══════════════════ Color Themes ═══════════════════ */
+
+/* Nature — Sage green, beige, light wood, off-white */
+body[data-color-theme="nature"] {
+  --color-primary: #5a7247;
+  --color-primary-container: #7a9b63;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #d4e8c8;
+  --color-secondary: #8a7a5a;
+  --color-secondary-container: #d4c9a8;
+  --color-on-secondary: #ffffff;
+  --color-on-secondary-container: #5c5030;
+  --color-tertiary: #6b5e4b;
+  --color-surface: #f5f0e8;
+  --color-surface-container: #ede7db;
+  --color-surface-container-low: #f2ece2;
+  --color-surface-container-high: #e5dfd3;
+  --color-surface-container-lowest: #faf8f3;
+  --color-background: #f5f0e8;
+}
+body[data-theme="dark"][data-color-theme="nature"] {
+  --color-primary: #a3c48f;
+  --color-primary-container: #3d5a2e;
+  --color-on-primary: #1a3010;
+  --color-on-primary-container: #c4e4b0;
+  --color-secondary: #c4b48f;
+  --color-secondary-container: #4a4030;
+}
+
+/* Calm & Well-being — Sky blue, teal, lavender, pearl grey */
+body[data-color-theme="calm"] {
+  --color-primary: #2e8b9a;
+  --color-primary-container: #4db8c9;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #d0f0f5;
+  --color-secondary: #7b6fa0;
+  --color-secondary-container: #b0a4d4;
+  --color-on-secondary: #ffffff;
+  --color-on-secondary-container: #4a3f6e;
+  --color-tertiary: #5a8abf;
+  --color-surface: #f0f4f8;
+  --color-surface-container: #e6ecf2;
+  --color-surface-container-low: #ebf0f5;
+  --color-surface-container-high: #dde4ec;
+  --color-surface-container-lowest: #f8fafe;
+  --color-background: #f0f4f8;
+}
+body[data-theme="dark"][data-color-theme="calm"] {
+  --color-primary: #80d0e0;
+  --color-primary-container: #1a5a68;
+  --color-on-primary: #003540;
+  --color-on-primary-container: #b0e8f0;
+  --color-secondary: #c0b4e0;
+  --color-secondary-container: #3a3060;
+}
+
+/* Creativity — Bright orange, sun yellow, coral, amber */
+body[data-color-theme="creativity"] {
+  --color-primary: #e06000;
+  --color-primary-container: #ff8a33;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #fff0d0;
+  --color-secondary: #c49200;
+  --color-secondary-container: #f5d86a;
+  --color-on-secondary: #ffffff;
+  --color-on-secondary-container: #5a4000;
+  --color-tertiary: #e05a40;
+  --color-surface: #fef8f0;
+  --color-surface-container: #f8f0e0;
+  --color-surface-container-low: #fbf4e8;
+  --color-surface-container-high: #f2eada;
+  --color-surface-container-lowest: #fffcf7;
+  --color-background: #fef8f0;
+}
+body[data-theme="dark"][data-color-theme="creativity"] {
+  --color-primary: #ffb070;
+  --color-primary-container: #8a3a00;
+  --color-on-primary: #4a1e00;
+  --color-on-primary-container: #ffd8b0;
+  --color-secondary: #f0c840;
+  --color-secondary-container: #5a4000;
+}
+
+/* Energy — Bright red, bordeaux, fuchsia, black */
+body[data-color-theme="energy"] {
+  --color-primary: #c41020;
+  --color-primary-container: #e0303f;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #ffd0d0;
+  --color-secondary: #800020;
+  --color-secondary-container: #c04060;
+  --color-on-secondary: #ffffff;
+  --color-on-secondary-container: #ffd0e0;
+  --color-tertiary: #cc1480;
+  --color-surface: #faf5f5;
+  --color-surface-container: #f2ebeb;
+  --color-surface-container-low: #f5efef;
+  --color-surface-container-high: #ebe4e4;
+  --color-surface-container-lowest: #ffffff;
+  --color-background: #faf5f5;
+}
+body[data-theme="dark"][data-color-theme="energy"] {
+  --color-primary: #ff8090;
+  --color-primary-container: #8a0010;
+  --color-on-primary: #500008;
+  --color-on-primary-container: #ffc0c8;
+  --color-secondary: #ff6080;
+  --color-secondary-container: #600018;
+}
+
+/* Minimalist — Black, white, gold, anthracite grey */
+body[data-color-theme="minimalist"] {
+  --color-primary: #2a2a2a;
+  --color-primary-container: #4a4a4a;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #e0e0e0;
+  --color-secondary: #b89a3c;
+  --color-secondary-container: #e0cc70;
+  --color-on-secondary: #ffffff;
+  --color-on-secondary-container: #5a4800;
+  --color-tertiary: #6a6a6a;
+  --color-surface: #f8f8f8;
+  --color-surface-container: #f0f0f0;
+  --color-surface-container-low: #f4f4f4;
+  --color-surface-container-high: #e8e8e8;
+  --color-surface-container-lowest: #ffffff;
+  --color-background: #f8f8f8;
+}
+body[data-theme="dark"][data-color-theme="minimalist"] {
+  --color-primary: #e0e0e0;
+  --color-primary-container: #3a3a3a;
+  --color-on-primary: #1a1a1a;
+  --color-on-primary-container: #d0d0d0;
+  --color-secondary: #d4b450;
+  --color-secondary-container: #4a3a10;
+}
+
+/* Romantic — Powder pink, beige, cream, lavender */
+body[data-color-theme="romantic"] {
+  --color-primary: #b87090;
+  --color-primary-container: #d490aa;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #fce0ec;
+  --color-secondary: #9080b0;
+  --color-secondary-container: #c0b4d8;
+  --color-on-secondary: #ffffff;
+  --color-on-secondary-container: #4a3a68;
+  --color-tertiary: #a08870;
+  --color-surface: #faf5f2;
+  --color-surface-container: #f2ece8;
+  --color-surface-container-low: #f6f0ec;
+  --color-surface-container-high: #ece4e0;
+  --color-surface-container-lowest: #fefaf8;
+  --color-background: #faf5f2;
+}
+body[data-theme="dark"][data-color-theme="romantic"] {
+  --color-primary: #e0a0c0;
+  --color-primary-container: #6a3050;
+  --color-on-primary: #3a1028;
+  --color-on-primary-container: #f0c8d8;
+  --color-secondary: #c0b0d8;
+  --color-secondary-container: #3a2a58;
+}
+
+/* ═══════════════════ Color Blindness ═══════════════════ */
+/* SVG filters simulate how each type of color blindness perceives color.
+   Applied via filter: url(#...) on the root element, they transform ANY theme
+   automatically — no need to duplicate color vars per theme. */
+
+html:has(body[data-cbmode="deuteranopia"]) {
+  filter: url(#cb-deuteranopia);
+}
+html:has(body[data-cbmode="protanopia"]) {
+  filter: url(#cb-protanopia);
+}
+html:has(body[data-cbmode="tritanopia"]) {
+  filter: url(#cb-tritanopia);
+}
+
+/* ═══════════════════ Dyslexia Mode ═══════════════════ */
+body[data-dyslexia="true"] {
+  letter-spacing: 0.05em;
+  word-spacing: 0.1em;
+  line-height: 1.8;
+}
+
+/* ═══════════════════ ADHD Focus Mode ═══════════════════ */
+body[data-adhd="true"] * {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.1s !important;
+}
+body[data-adhd="true"] .companion-bounce {
+  animation: none !important;
+}
+
+/* ═══════════════════ Anxiety Gentle Mode ═══════════════════ */
+body[data-anxiety="true"] .text-error {
+  color: var(--color-primary) !important;
+}
+body[data-anxiety="true"] .bg-error-container\/10,
+body[data-anxiety="true"] .bg-error\/10 {
+  background-color: var(--color-primary-fixed) !important;
+}
+body[data-anxiety="true"] .bg-amber-50 {
+  background-color: var(--color-surface-container-low) !important;
+}
+body[data-anxiety="true"] .text-amber-600 {
+  color: var(--color-on-surface-variant) !important;
+}
+
+/* ═══════════════════ Season Themes ═══════════════════ */
+
+/* ── Summer: warm, sunny, soft ── */
+body[data-season="summer"] {
+  --color-primary: #e07800;
+  --color-primary-container: #f59e2e;
+  --color-primary-fixed: #fff3e0;
+  --color-primary-fixed-dim: #ffe0b2;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #fff8ee;
+  --color-secondary: #558b2f;
+  --color-secondary-container: #c5e1a5;
+  --color-on-secondary: #ffffff;
+  --color-on-secondary-container: #33691e;
+  --color-tertiary: #e65100;
+  --color-tertiary-container: #ff8a65;
+  --color-surface: #fffde7;
+  --color-surface-container: #fff9c4;
+  --color-surface-container-low: #fffde7;
+  --color-surface-container-high: #fff59d;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-highest: #fff176;
+  --color-background: #fffde7;
+  --color-on-surface: #3e2723;
+  --color-on-surface-variant: #5d4037;
+  --color-outline: #8d6e63;
+  --color-outline-variant: #d7ccc8;
+}
+
+/* ── Spring: cool, delicate, powdery ── */
+body[data-season="spring"] {
+  --color-primary: #7b1fa2;
+  --color-primary-container: #ab47bc;
+  --color-primary-fixed: #f3e5f5;
+  --color-primary-fixed-dim: #ce93d8;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #fce4ec;
+  --color-secondary: #00838f;
+  --color-secondary-container: #b2ebf2;
+  --color-on-secondary: #ffffff;
+  --color-on-secondary-container: #006064;
+  --color-tertiary: #ec407a;
+  --color-tertiary-container: #f48fb1;
+  --color-surface: #fce4ec;
+  --color-surface-container: #f8bbd0;
+  --color-surface-container-low: #fce4ec;
+  --color-surface-container-high: #f3e5f5;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-highest: #e1bee7;
+  --color-background: #fce4ec;
+  --color-on-surface: #311b92;
+  --color-on-surface-variant: #4a148c;
+  --color-outline: #9575cd;
+  --color-outline-variant: #d1c4e9;
+}
+
+/* ── Autumn: warm, rich, earthy ── */
+body[data-season="autumn"] {
+  --color-primary: #bf360c;
+  --color-primary-container: #e64a19;
+  --color-primary-fixed: #ffccbc;
+  --color-primary-fixed-dim: #ff8a65;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #fbe9e7;
+  --color-secondary: #827717;
+  --color-secondary-container: #dce775;
+  --color-on-secondary: #ffffff;
+  --color-on-secondary-container: #524900;
+  --color-tertiary: #4e342e;
+  --color-tertiary-container: #8d6e63;
+  --color-surface: #fff8e1;
+  --color-surface-container: #ffecb3;
+  --color-surface-container-low: #fff8e1;
+  --color-surface-container-high: #ffe082;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-highest: #ffd54f;
+  --color-background: #fff8e1;
+  --color-on-surface: #3e2723;
+  --color-on-surface-variant: #4e342e;
+  --color-outline: #795548;
+  --color-outline-variant: #bcaaa4;
+}
+
+/* ── Winter: cold, intense, crisp ── */
+body[data-season="winter"] {
+  --color-primary: #1565c0;
+  --color-primary-container: #1976d2;
+  --color-primary-fixed: #bbdefb;
+  --color-primary-fixed-dim: #64b5f6;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #e3f2fd;
+  --color-secondary: #00695c;
+  --color-secondary-container: #80cbc4;
+  --color-on-secondary: #ffffff;
+  --color-on-secondary-container: #004d40;
+  --color-tertiary: #c62828;
+  --color-tertiary-container: #ef5350;
+  --color-surface: #eceff1;
+  --color-surface-container: #cfd8dc;
+  --color-surface-container-low: #eceff1;
+  --color-surface-container-high: #b0bec5;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-highest: #90a4ae;
+  --color-background: #eceff1;
+  --color-on-surface: #0d1b2a;
+  --color-on-surface-variant: #263238;
+  --color-outline: #546e7a;
+  --color-outline-variant: #90a4ae;
+}
+
+/* ═══════════════════ Companion & Gamification Animations ═══════════════════ */
+@keyframes companion-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes companion-pop {
+  0% { transform: scale(0.8); opacity: 0; }
+  70% { transform: scale(1.1); }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes felicitations-slide {
+  0% { transform: translateY(20px) translateX(-50%); opacity: 0; }
+  15% { transform: translateY(0) translateX(-50%); opacity: 1; }
+  80% { transform: translateY(0) translateX(-50%); opacity: 1; }
+  100% { transform: translateY(-10px) translateX(-50%); opacity: 0; }
+}
+.companion-bounce { animation: companion-bounce 1s ease-in-out infinite; }
+.companion-pop { animation: companion-pop 0.4s ease-out; }
+.felicitations-animate { animation: felicitations-slide 3s ease-in-out forwards; }
+
+/* ═══════════════════ Dark Mode ═══════════════════ */
+@variant dark (&:where([data-theme="dark"] *));
+
+body[data-theme="dark"] {
+  --color-surface: #1a1c1e;
+  --color-surface-dim: #121416;
+  --color-surface-bright: #2e3132;
+  --color-surface-variant: #43474e;
+  --color-surface-container: #1e2022;
+  --color-surface-container-low: #191c1d;
+  --color-surface-container-high: #282b2c;
+  --color-surface-container-highest: #2e3132;
+  --color-surface-container-lowest: #0f1112;
+  --color-on-surface: #e1e3e4;
+  --color-on-surface-variant: #c3c6cf;
+  --color-on-background: #e1e3e4;
+  --color-background: #1a1c1e;
+  --color-outline: #8d9199;
+  --color-outline-variant: #43474e;
+  --color-inverse-surface: #e1e3e4;
+  --color-inverse-on-surface: #2e3132;
+  --color-primary: #b1c5ff;
+  --color-primary-container: #1a56be;
+  --color-on-primary: #002884;
+  --color-on-primary-container: #d9e2ff;
+  --color-secondary: #b5c6f5;
+  --color-secondary-container: #36466d;
+  --color-on-secondary: #1d2f5b;
+  --color-on-secondary-container: #d9e2ff;
+  --color-error: #ffb4ab;
+  --color-error-container: #93000a;
+  --color-on-error: #690005;
+  --color-on-error-container: #ffdad6;
+}
+
+body[data-theme="dark"] .bg-white\/80,
+body[data-theme="dark"] nav.fixed {
+  background-color: rgba(15, 17, 18, 0.85) !important;
+}
+body[data-theme="dark"] .bg-white {
+  background-color: var(--color-surface-container-lowest) !important;
+}
+body[data-theme="dark"] .text-blue-900 {
+  color: var(--color-primary) !important;
+}
+body[data-theme="dark"] .border-slate-200 {
+  border-color: var(--color-outline-variant) !important;
+}
+body[data-theme="dark"] .bg-green-50 {
+  background-color: rgba(0, 80, 50, 0.3) !important;
+}
+body[data-theme="dark"] .text-green-800 {
+  color: #86efac !important;
+}
+body[data-theme="dark"] .bg-blue-50 {
+  background-color: rgba(0, 50, 120, 0.3) !important;
+}
+body[data-theme="dark"] .text-blue-800 {
+  color: #93c5fd !important;
+}
+body[data-theme="dark"] .bg-red-50 {
+  background-color: rgba(120, 0, 0, 0.3) !important;
+}
+body[data-theme="dark"] .text-red-800 {
+  color: #fca5a5 !important;
+}
+body[data-theme="dark"] .text-slate-500 {
+  color: #94a3b8 !important;
+}
+body[data-theme="dark"] .bg-white\/90 {
+  background-color: rgba(15, 17, 18, 0.9) !important;
+}
